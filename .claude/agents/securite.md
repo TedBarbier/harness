@@ -31,7 +31,7 @@ Pour l'audit du code applicatif (OAuth2, permissions Discord, panel admin), util
   NetworkPolicies « deny all » par défaut ; en-têtes de sécurité et TLS (cert-manager).
 
 **Chaîne d'approvisionnement**
-- Images uniquement depuis `registry.gitlab.com/phenixmg/`, tags immuables ; charts et
+- Images uniquement depuis `registry.gitlab.com/groupe-exemple/`, tags immuables ; charts et
   versions épinglés ; images d'outils CI épinglées.
 
 ## Méthode

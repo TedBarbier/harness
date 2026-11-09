@@ -1,6 +1,6 @@
 ---
 name: nouveau-depot
-description: Crée un nouveau dépôt GitLab privé dans le groupe phenixmg avec glab, le clone dans l'espace de travail Phenix, puis y installe l'architecture Claude Code (skill bootstrap-architecture) adaptée à son domaine. À utiliser quand l'utilisateur veut ajouter un dépôt au projet.
+description: Crée un nouveau dépôt GitLab privé dans le groupe groupe-exemple avec glab, le clone dans l'espace de travail Phenix, puis y installe l'architecture Claude Code (skill bootstrap-architecture) adaptée à son domaine. À utiliser quand l'utilisateur veut ajouter un dépôt au projet.
 argument-hint: "<nom-du-depot> [rôle en une phrase]"
 ---
 
@@ -11,12 +11,12 @@ Demande : $ARGUMENTS
 1. **Cadrage** — nom (minuscules, tirets), rôle en une phrase, domaine (code, gitops, infra,
    docs…). Vérifie qu'il ne recoupe pas un dépôt existant (carte dans `CLAUDE.md`, règle de
    frontière *crée le cluster* / *tourne dans le cluster*). Manque d'info → demande.
-2. **Existence** — `glab repo view phenixmg/<nom>` et présence du dossier `<nom>/` ici.
+2. **Existence** — `glab repo view groupe-exemple/<nom>` et présence du dossier `<nom>/` ici.
    S'il existe déjà : ne rien créer, passer à l'étape 5 si l'architecture manque.
 3. **🔒 Accord** — montre la commande exacte et attends l'accord explicite de l'utilisateur :
-   `glab repo create phenixmg/<nom> --private --description "<rôle>"`.
+   `glab repo create groupe-exemple/<nom> --private --description "<rôle>"`.
    Puis exécute-la.
-4. **Clone** — depuis ce dossier : `git clone git@gitlab.com:phenixmg/<nom>.git`.
+4. **Clone** — depuis ce dossier : `git clone git@gitlab.com:groupe-exemple/<nom>.git`.
    Branches : aligner sur les autres dépôts (`Prod` par défaut, plus `Preprod`, `Develop`)
    seulement si l'utilisateur le confirme.
 5. **Architecture** — travaille dans `<nom>/` (chemins absolus) et applique le skill

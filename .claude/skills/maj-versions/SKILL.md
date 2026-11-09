@@ -12,7 +12,7 @@ Appuie le principe « petits pas » et « signaler, ne jamais taire » de la pol
 **Début** : le tableau de bord Renovate ou une MR `type/dependances` existe. **Fin** : chaque
 mise à jour a un verdict écrit et les actions à faire sont listées.
 
-1. **Inventaire** — `glab mr list -R phenixmg/<dépôt> --label type/dependances` et l'issue
+1. **Inventaire** — `glab mr list -R groupe-exemple/<dépôt> --label type/dependances` et l'issue
    « Tableau de bord des dépendances (Renovate) » de chaque dépôt (lecture seule). Note ce qui
    attend une approbation (majeures, k3s) et ce qui est bloqué par la CI.
 2. **Analyse** — agent `versions` (`sonnet`, `medium`) pour chaque mise à jour non automatique :

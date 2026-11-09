@@ -14,7 +14,7 @@
 const fs = require('fs');
 const { spawnSync } = require('child_process');
 
-const GROUP = 'phenixmg';
+const GROUP = 'groupe-exemple';
 const SERVICE_DESK_AUTHOR = 'support-bot';
 
 function anonymise(text) {

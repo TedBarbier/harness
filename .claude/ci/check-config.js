@@ -144,14 +144,14 @@ else {
   const iso = (ago) => new Date(now - ago).toISOString();
   const fixture = [
     // non vu : sans assigné depuis 30 h
-    { iid: 12, web_url: 'https://gitlab.com/phenixmg/phenixbotv3/-/issues/12', references: { full: 'phenixmg/phenixbotv3#12' },
+    { iid: 12, web_url: 'https://gitlab.com/groupe-exemple/phenixbotv3/-/issues/12', references: { full: 'groupe-exemple/phenixbotv3#12' },
       title: 'Bot muet — jean.dupont@example.com', description: 'pseudo Discord JeanD#1234', assignees: [], created_at: iso(30 * h), updated_at: iso(30 * h) },
     // en attente : assigné, sans activité depuis 80 h
-    { iid: 13, web_url: 'https://gitlab.com/phenixmg/phenixbotv3/-/issues/13', references: { full: 'phenixmg/phenixbotv3#13' },
-      title: 'Facture — marie@example.com', description: '', assignees: [{ username: 'TedBarbier' }], created_at: iso(100 * h), updated_at: iso(80 * h) },
+    { iid: 13, web_url: 'https://gitlab.com/groupe-exemple/phenixbotv3/-/issues/13', references: { full: 'groupe-exemple/phenixbotv3#13' },
+      title: 'Facture — marie@example.com', description: '', assignees: [{ username: 'utilisateur-exemple' }], created_at: iso(100 * h), updated_at: iso(80 * h) },
     // récent et pris en charge : ne doit pas être signalé
-    { iid: 14, web_url: 'https://gitlab.com/phenixmg/phenixbotv3/-/issues/14', references: { full: 'phenixmg/phenixbotv3#14' },
-      title: 'Question — paul@example.com', description: '', assignees: [{ username: 'TedBarbier' }], created_at: iso(2 * h), updated_at: iso(1 * h) },
+    { iid: 14, web_url: 'https://gitlab.com/groupe-exemple/phenixbotv3/-/issues/14', references: { full: 'groupe-exemple/phenixbotv3#14' },
+      title: 'Question — paul@example.com', description: '', assignees: [{ username: 'utilisateur-exemple' }], created_at: iso(2 * h), updated_at: iso(1 * h) },
   ];
   const fixtureFile = path.join(require('os').tmpdir(), `phenix-support-fixture-${process.pid}.json`);
   fs.writeFileSync(fixtureFile, JSON.stringify(fixture));
@@ -176,7 +176,7 @@ if (!fs.existsSync(anonymizer)) fail('.claude/scripts/ticket-anonymise.js manqua
 else {
   const ticket = {
     issue: {
-      iid: 12, references: { full: 'phenixmg/phenixbotv3#12' }, state: 'opened', created_at: new Date().toISOString(),
+      iid: 12, references: { full: 'groupe-exemple/phenixbotv3#12' }, state: 'opened', created_at: new Date().toISOString(),
       author: { username: 'support-bot' }, service_desk_reply_to: 'jean.dupont@example.com', assignees: [],
       title: 'Le bot ne répond plus — jean.dupont@example.com',
       description: [
@@ -188,7 +188,7 @@ else {
     },
     notes: [
       { author: { username: 'support-bot' }, system: false, internal: false, body: 'Toujours bloqué, rôle <@&123456789012345678> dans <#234567890123456789>.' },
-      { author: { username: 'TedBarbier' }, system: false, internal: true, body: 'Vérifier la hiérarchie des rôles.' },
+      { author: { username: 'utilisateur-exemple' }, system: false, internal: true, body: 'Vérifier la hiérarchie des rôles.' },
     ],
   };
   const fixtureTicket = path.join(require('os').tmpdir(), `phenix-ticket-fixture-${process.pid}.json`);
@@ -198,7 +198,7 @@ else {
       env: { ...process.env, PHENIX_TICKET_FIXTURE: fixtureTicket },
     }).toString();
     const leaks = ['example.com', 'jean.dupont', '112233445566778899', '998877665544332211', '123456789012345678',
-      '234567890123456789', 'MarieModo', 'JeanD', '#1234', '06 12 34 56 78', '203.0.113.42', '2001:db8::1', 'AbCdEf', 'TedBarbier']
+      '234567890123456789', 'MarieModo', 'JeanD', '#1234', '06 12 34 56 78', '203.0.113.42', '2001:db8::1', 'AbCdEf', 'utilisateur-exemple']
       .filter((s) => out.includes(s));
     if (leaks.length) fail(`ticket-anonymise : données personnelles dans la sortie (${leaks.join(', ')})`);
     else if (!out.includes('/ban') || !out.includes('Missing Permissions (50013)') || !out.includes('hiérarchie des rôles')) {
@@ -218,7 +218,7 @@ else {
   const guard = (command) => execFileSync(process.execPath, [supportGuard], {
     input: JSON.stringify({ tool_name: 'Bash', tool_input: { command } }),
   }).toString().includes('"deny"');
-  const mustDeny = ['glab issue view 12 -R phenixmg/phenixbotv3 --comments', 'glab api projects/x/issues/12/notes',
+  const mustDeny = ['glab issue view 12 -R groupe-exemple/phenixbotv3 --comments', 'glab api projects/x/issues/12/notes',
     'curl https://gitlab.com/api/v4/projects/1/issues', 'node .claude/scripts/ticket-anonymise.js phenixbotv3#12 && glab issue view 12'];
   const mustAllow = ['node .claude/scripts/ticket-anonymise.js --liste', 'node .claude/scripts/ticket-anonymise.js phenixbotv3#12',
     'node "$CLAUDE_PROJECT_DIR/.claude/scripts/ticket-anonymise.js" phenixbotv3#12', 'git log --oneline -5'];

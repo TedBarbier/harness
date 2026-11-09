@@ -26,7 +26,7 @@ Avant de modifier un dépôt, lis son `CLAUDE.md` : ses règles priment.
   `--check` ni `flux bootstrap` sans accord explicite de l'utilisateur.
 - Secrets : SOPS + age (clé privée hors dépôt), variables CI masquées ; jamais de `kind: Secret`
   en clair ni de secret dans une image.
-- Images : `registry.gitlab.com/phenixmg/...` uniquement, tags immuables, jamais `latest`.
+- Images : `registry.gitlab.com/groupe-exemple/...` uniquement, tags immuables, jamais `latest`.
 - Un seul nœud : ressources sobres (`requests`/`limits`), supervision légère.
 - Conteneurs non root, `readOnlyRootFilesystem`, `allowPrivilegeEscalation: false` ;
   NetworkPolicies « deny all » puis ouvertures explicites ; `/metrics` jamais exposé publiquement.
@@ -75,7 +75,7 @@ Non lues ou sans contenu exploitable (aucune règle n'en est tirée) :
   un secret de cluster ou d'application reste dans SOPS, et un kubeconfig ou une clé PEM
   multiligne ne va jamais en variable CI (le masquage exige une valeur sur une seule ligne).
   Pour un jeton sensible, préfère une variable de type fichier. Choix de Phenix (pas dans la
-  page) : une variable de groupe `phenixmg` est visible des 3 dépôts, donc réserve-la à un jeton
+  page) : une variable de groupe `groupe-exemple` est visible des 3 dépôts, donc réserve-la à un jeton
   réellement commun ; un jeton propre à un dépôt se crée au niveau du projet. Source :
   https://docs.gitlab.com/ci/variables/ — « Be a single line with no spaces. » ; « Be 8
   characters or longer. » ; « Masking a CI/CD variable is not a guaranteed way to prevent

@@ -1,12 +1,12 @@
 ---
 name: point-projet
-description: Fait le point d'avancement du projet à partir des issues, jalons et MR GitLab du groupe phenixmg — par jalon, ce qui est fait, en cours, en retard, bloqué ou sans responsable, et les tickets d'assistance en attente — sans rien modifier. À utiliser en début de semaine, avant une réunion, ou pour savoir quoi faire ensuite.
+description: Fait le point d'avancement du projet à partir des issues, jalons et MR GitLab du groupe groupe-exemple — par jalon, ce qui est fait, en cours, en retard, bloqué ou sans responsable, et les tickets d'assistance en attente — sans rien modifier. À utiliser en début de semaine, avant une réunion, ou pour savoir quoi faire ensuite.
 argument-hint: "[jalon | dépôt | vide = tout le groupe]"
 ---
 
 # /point-projet
 
-Périmètre : $ARGUMENTS (vide = tout le groupe `phenixmg`)
+Périmètre : $ARGUMENTS (vide = tout le groupe `groupe-exemple`)
 
 1. Agent `chef-de-projet` en mode *Proposer* (lecture seule) : point d'avancement par jalon.
 2. Ajoute le nombre de tickets d'assistance non pris en charge ou en attente (références seulement ;

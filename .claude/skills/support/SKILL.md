@@ -15,7 +15,7 @@ Cible : $ARGUMENTS (vide = tous les tickets Service Desk ouverts du groupe)
    client** : c'est l'utilisateur qui relit et envoie.
 3. **Selon sa décision**, pour chaque ticket :
    - **clarification** → il envoie le brouillon (éventuellement corrigé) ; proposer de le
-     s'assigner (`glab issue update <n> -R phenixmg/<dépôt> --assignee <lui>`) ;
+     s'assigner (`glab issue update <n> -R groupe-exemple/<dépôt> --assignee <lui>`) ;
    - **bug reproductible** → issue technique `type/bug` sans donnée client, liée au ticket
      (agent `chef-de-projet`, avec accord), puis `/bug` dans le dépôt concerné — test qui
      reproduit d'abord, avec des valeurs fictives ;

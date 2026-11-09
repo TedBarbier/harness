@@ -24,7 +24,7 @@ Pour un diff limité à `phenixbotv3`, préfère son propre agent `relecteur` (r
    - **cohérence entre dépôts** : nouvelle variable d'env / nouveau secret présent dans
      `phenixbotv3` mais pas dans `phenix-gitops` (ou l'inverse), nom d'image ou tag divergent ;
    - **règles d'exploitation** : bot sans `replicas: 1` + `Recreate`, image hors registre
-     `phenixmg` ou `latest`, conteneur root, `limits` absents, `/metrics` exposé,
+     `groupe-exemple` ou `latest`, conteneur root, `limits` absents, `/metrics` exposé,
      `apply` ou déploiement lancé depuis la CI ;
    - **vie privée** : nouveau service externe ou sous-traitant sans passage par `vie-privee` ;
    - **diff minimal** : changements sans rapport avec l'objectif → autre tâche.

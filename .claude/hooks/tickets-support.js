@@ -8,7 +8,7 @@
 const fs = require('fs');
 const { spawnSync } = require('child_process');
 
-const GROUP = 'phenixmg';
+const GROUP = 'groupe-exemple';
 const SERVICE_DESK_AUTHOR = 'support-bot'; // auteur des issues créées par Service Desk
 const STALE_HOURS = 72; // assigné mais sans activité depuis ce délai → « en attente »
 

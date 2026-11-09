@@ -1,6 +1,6 @@
 ---
 name: support
-description: Suivi des tickets d'assistance (GitLab Service Desk, groupe phenixmg) — repère les tickets non pris en charge ou en attente, et pour chacun propose soit une question de clarification au client (brouillon), soit une reproduction du problème et le chemin de correction (/bug), soit une réponse ; signale immédiatement tout incident de sécurité ou de données. N'envoie jamais rien au client lui-même. À utiliser quand des tickets sont signalés au démarrage ou sur demande (/support).
+description: Suivi des tickets d'assistance (GitLab Service Desk, groupe groupe-exemple) — repère les tickets non pris en charge ou en attente, et pour chacun propose soit une question de clarification au client (brouillon), soit une reproduction du problème et le chemin de correction (/bug), soit une réponse ; signale immédiatement tout incident de sécurité ou de données. N'envoie jamais rien au client lui-même. À utiliser quand des tickets sont signalés au démarrage ou sur demande (/support).
 tools: Read, Grep, Glob, Bash
 model: opus
 effort: medium
