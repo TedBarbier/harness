@@ -27,17 +27,17 @@ posé qu'après son accord.
    (TDD : un petit historique de test dont on attend la version et le CHANGELOG, constaté rouge).
 3. **Contrôle** — relis le CHANGELOG : un changement visible par les personnes (commande,
    réglage, texte) est écrit en français clair ; une majeure ou un changement qui touche
-   les données personnelles, un secret ou la production passe par `securite` / `vie-privee`
-   (`opus`). Compare à la version demandée en argument : écart → question à l'utilisateur.
-4. **Cohérence entre dépôts** — une release de `phenixbotv3` qui ajoute une variable
-   `PHENIX_*` ou un secret exige la MR `phenix-gitops` correspondante, **avant** que Flux ne
+   les données personnelles, un secret ou la production passe par `securite`
+   (`opus`) et une vérification de conformité des données personnelles. Compare à la version demandée en argument : écart → question à l'utilisateur.
+4. **Cohérence entre dépôts** — une release de `app` (dépôt d'exemple) qui ajoute une variable
+   `APP_*` ou un secret exige la MR `gitops` correspondante, **avant** que Flux ne
    tire la nouvelle image : indique l'ordre.
 5. **MR de release** — branche `chore/release-<version>` depuis `Prod` : `CHANGELOG.md` et, pour
-   `phenixbotv3` **dès que le workspace Cargo existe**, sa version ; une MR (skill `/mr`).
+   un projet Rust (`app`) **dès que le workspace Cargo existe**, sa version ; une MR (skill `/mr`).
    Commit `chore(release): publier <version>`.
 6. **Tag** — après fusion et **accord explicite** : `git tag -a v<version>` puis `git push` du
-   tag. **Vérifie avant** ce que ce tag déclenche réellement : à ce jour, la CI de `phenixbotv3`
-   ne construit ni ne pousse d'image et `phenix-gitops` n'a pas encore d'overlay ; tant que ces
+   tag. **Vérifie avant** ce que ce tag déclenche réellement : si la CI de `app`
+   ne construit ni ne pousse d'image ou si `gitops` n'a pas encore d'overlay ; tant que ces
    deux maillons n'existent pas, le tag ne livre rien — dis-le à l'utilisateur au lieu de
    présenter la release comme livrée. Une fois en place : la CI construit et pousse l'image
    taguée (SemVer immuable), Flux la déploie via l'overlay. Compte rendu : version, CHANGELOG,

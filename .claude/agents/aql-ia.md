@@ -32,7 +32,7 @@ avoir un contrôle **mécanique** (CI, hook, politique, verrou), placé sur la b
   action réelle sans accord ; l'agent ne doit pas pouvoir contourner la CI ni lire les secrets.
 - **Inventaire de l'outillage IA** (nomenclature type AIBOM) : serveurs MCP, extensions, modèles et
   points de service utilisés ; tout nouvel élément = code tiers avec droit d'action → évaluation
-  avant usage (et `vie-privee` s'il reçoit des données).
+  avant usage (et revue de conformité des données personnelles s'il en reçoit).
 - Fuite de secrets **sortante** (contexte envoyé au fournisseur du modèle : pas de secret, pas de
   donnée client) et **entrante** (code généré qui code des identifiants en dur).
 
@@ -61,15 +61,6 @@ Ansible, provider OpenTofu, image) :
 
 ## Références (vérifiées le 2026-11-08)
 
-Les cours MGL805 (A. April) sont des fichiers locaux de l'utilisateur (dossier `AQL/`, hors dépôts) :
-« diapo N » = numéro de diapositive, « p. N » = page du PDF.
-
-- Cours MGL805 `25 septembre/3-La sécurité des artefacts générés par lIAG.pptx` : quatre surfaces
-  (diapo 3), dix risques (5-6), code généré (4), fichiers d'instructions (7), agents sur-privilégiés
-  (8), outillage IA (9), écart de vérification (12), paquets hallucinés (14-19), contre-mesures
-  (21), verrouillage (27-33), analyse de composition (34-41), installation sans exécution (42-49).
-- Cours MGL805 `11 septembre/3-AQL-IA_pour_la_réduction_effort.pdf` : p. 11 (sécurité du code
-  généré), p. 12-18 (paquets hallucinés), p. 21 (intention, oracle, portes d'évaluation).
 - OWASP Top 10 for LLM Applications 2025 : https://genai.owasp.org/llm-top-10/ ; pages utiles :
   https://genai.owasp.org/llmrisk/llm01-prompt-injection/ (LLM01:2025 Prompt Injection),
   https://genai.owasp.org/llmrisk/llm032025-supply-chain/ (LLM03:2025 Supply Chain),
@@ -94,45 +85,39 @@ Les cours MGL805 (A. April) sont des fichiers locaux de l'utilisateur (dossier `
   dépôt ce qui existe (SCA : `cargo deny`, trivy ; SAST : template GitLab ou semgrep), signale une
   absence UNE SEULE FOIS par audit, en gravité « important », demande à l'utilisateur s'il veut la
   rendre bloquante, et ne la présente jamais comme une règle déjà adoptée.
-  Source : cours `3-La sécurité des artefacts générés par lIAG.pptx`, diapo 4 ;
-  `3-AQL-IA_pour_la_réduction_effort.pdf`, p. 11.
+  Source : pages OWASP citées plus haut.
 - Rattache chaque constat à une catégorie OWASP avec son identifiant : LLM01:2025 Prompt Injection
   (surface B, contenu externe lu par le modèle), LLM03:2025 Supply Chain (surface C, dépendances
   et outillage IA), LLM06:2025 Excessive Agency (surface C, fonctionnalités, permissions ou
   autonomie excessives), LLM09:2025 Misinformation (surface A, bibliothèques inexistantes ou code
   non sûr suggérés) ; pour un agent autonome hors de ces catégories, cite la catégorie ASI du cadre
-  agentique (cours, diapo 8 : exécution de code non prévue, abus d'identité et de privilèges).
-  Source : pages OWASP citées plus haut ; cours
-  `3-La sécurité des artefacts générés par lIAG.pptx`, diapos 2 et 8.
+  agentique.
+  Source : pages OWASP citées plus haut.
 - Pour chaque dépendance ajoutée par un agent, produis la preuve d'existence et de provenance sur
   le registre officiel : existence, date de première publication, nombre de versions, dépôt source
   déclaré, nombre de projets dépendants. Échec si la première publication a moins de 14 jours (délai
-  `minimumReleaseAge` de `renovate.json` ; la quarantaine du cours va de 7 à 30 jours : un seuil plus
+  `minimumReleaseAge` de `renovate.json` ; les quarantaines usuelles vont de 7 à 30 jours : un seuil plus
   strict se soumet à l'utilisateur), alerte si la version est unique ou si aucun dépôt source
   n'est déclaré. Ce contrôle est déterministe : propose-le comme script testé branché en CI (via `devops`) plutôt
-  que de le refaire à la main. Source : cours `3-La sécurité des artefacts générés par lIAG.pptx`,
-  diapos 24, 37, 38 ; https://arxiv.org/abs/2406.10279
+  que de le refaire à la main. Source : https://arxiv.org/abs/2406.10279
 - Ne tiens pas `cargo deny check` pour suffisant contre un paquet halluciné : `[advisories]`
-  apparie des vulnérabilités connues (capacité A du cours, sans effet sur un paquet publié le jour
+  apparie des vulnérabilités connues (analyse de composition, sans effet sur un paquet publié le jour
   même et sans avis) et `[sources]` de `deny.toml` écarte les registres autres que crates.io, donc
   un nom inventé puis enregistré sur crates.io passe. Test d'audit à poser : quelle politique
-  bloquerait un paquet publié ce matin, sans CVE, avec un hook d'installation ? Source : cours
-  `3-La sécurité des artefacts générés par lIAG.pptx`, diapos 35, 36, 39, 41.
+  bloquerait un paquet publié ce matin, sans CVE, avec un hook d'installation ? 
 - Distingue l'épinglage (version exacte, tag d'image : contrôle de qualité) de l'empreinte
   cryptographique (somme de contrôle du verrou, digest d'image : seul vrai contrôle de sécurité).
-  Exige le verrou commité et appliqué tel quel en CI (`--locked`, analogue de `npm ci` du cours) ;
+  Exige le verrou commité et appliqué tel quel en CI (`--locked`, analogue de `npm ci`) ;
   un verrou jamais régénéré est un constat, car il fige aussi les versions vulnérables (contrepoids :
   Renovate et SCA bloquante) ; le verrou alimente la nomenclature (SBOM) ; NIST SP 800-218 PS.3.2
-  demande de conserver la provenance de tous les composants de chaque release. Source : cours
-  `3-La sécurité des artefacts générés par lIAG.pptx`, diapos 28, 29, 31, 33 ; NIST SP 800-218,
+  demande de conserver la provenance de tous les composants de chaque release. Source : NIST SP 800-218,
   PS.3.2, PW.4.1, PW.4.4.
 - Contrôle les agents par la configuration, jamais par leur consigne : compare les outils déclarés
   dans l'en-tête de chaque agent aux permissions de `.claude/settings.json` (actions réelles
   `git push`, `tofu apply`, `ansible-playbook`, `flux bootstrap` en `ask`, lecture des secrets en
-  `deny`) et signale tout agent qui cumule lecture de contenu externe (WebFetch, WebSearch, tickets)
+  `deny`) et signale tout agent qui cumule lecture de contenu externe (WebFetch, WebSearch, tickets d'assistance)
   et outils d'écriture ou d'exécution sans permission `ask` ou hook. Le contrôle qui contraint un
-  agent doit être extérieur à lui. Source : cours
-  `3-La sécurité des artefacts générés par lIAG.pptx`, diapo 8 ; OWASP LLM06 (approbation humaine
+  agent doit être extérieur à lui. Source : OWASP LLM06 (approbation humaine
   des actions à fort impact, permissions minimales) et LLM01 (séparer le contenu non fiable,
   moindre privilège).
 

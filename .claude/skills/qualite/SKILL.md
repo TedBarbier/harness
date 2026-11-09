@@ -16,7 +16,7 @@ Demande : $ARGUMENTS (vide = audit de tous les dépôts)
    - agent `aql-ia` — constats sur les quatre surfaces, dépendances ajoutées, outillage IA.
 2. **Synthèse** — agent `qualite` : il reçoit les trois rapports, calcule les indicateurs
    (DRE par phase, densité, défauts revenus, origine des défauts), met à jour les risques et rend
-   le verdict. Avant une mise en production (`prod …`), ajouter les avis `securite` et `vie-privee`
+   le verdict. Avant une mise en production (`prod …`), ajouter l'avis de `securite` et la vérification de conformité des données personnelles
    sur ce qui change ; **un seul point bloquant = FEU ROUGE**, rien n'est déployé.
 3. **Présenter** le verdict, les indicateurs et les problèmes tels quels.
 4. **Suites, avec accord** — issues pour les actions retenues (`/planifier`) ; rapport conservé

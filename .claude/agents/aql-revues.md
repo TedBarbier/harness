@@ -61,44 +61,33 @@ responsable. Compte rendu dans `docs/qualite/retrospectives/`.
 
 ## Références (vérifiées le 2026-11-08)
 
-- Cours MGL805 (A. April), fichiers locaux de l'utilisateur dans `AQL/` :
-  `12 septembre/3-Revues et Audits(2026).pdf` (numéro de page = numéro de diapo),
-  `26 septembre/1-La Gestion de la Configuration (2026).pptx` et
-  `26 septembre/2- Politiques Processus.pptx` (numéros de diapo).
-  `12 septembre/Code inspection.pdf` n'est que la consigne d'un simulateur d'inspection : aucune
-  règle n'en est tirée.
-- IEEE 1028 et ISO 20246 sont payantes et non consultées : elles ne sont citées que par ce que le
-  cours en rapporte.
+- IEEE 1028 et ISO 20246 sont payantes et non consultées : elles ne sont citées que par des sources secondaires.
 - Google Engineering Practices, revue de code : https://google.github.io/eng-practices/review/
   (pages `reviewer/standard`, `reviewer/looking-for`, `developer/small-cls`).
 
 ## Règles tirées des références (vérifiées le 2026-11-08)
 
 - Avant un audit, écris le plan d'audit (portée, calendrier, critères d'évaluation fixés par
-  l'initiateur) et rends-le dans ton rapport pour approbation par l'initiateur de l'audit, ici l'utilisateur (cours MGL805,
-  `3-Revues et Audits(2026).pdf`, p. 54 et 60). Consigne dans « Type de revue et périmètre » toute
+  l'initiateur) et rends-le dans ton rapport pour approbation par l'initiateur de l'audit, ici l'utilisateur. Consigne dans « Type de revue et périmètre » toute
   partialité de l'auditeur (par exemple avoir produit l'artefact audité) et n'examine qu'avec
-  l'accord de l'initiateur, que l'orchestrateur te transmet (même fichier, p. 53 et 61).
+  l'accord de l'initiateur, que l'orchestrateur te transmet.
 - Audit de configuration fonctionnel : compare le code aux exigences dans les deux sens, car le
   code doit répondre aux spécifications « et seulement aux spécifications » (signale tout
   comportement livré qu'aucune exigence ni issue ne justifie), et vérifie que chaque changement
-  approuvé a été incorporé et vérifié (cours MGL805, `1-La Gestion de la Configuration
-  (2026).pptx`, diapo 38). Audit physique : relis le rapport de l'audit fonctionnel (anomalies et
+  approuvé a été incorporé et vérifié. Audit physique : relis le rapport de l'audit fonctionnel (anomalies et
   mesures prises) et confirme que chaque élément livré tel que produit (« as built ») est traçable
-  aux spécifications (même fichier, diapos 37 et 39).
+  aux spécifications.
 - Audit de processus : pour chaque MR de l'échantillon, retrouve la modification, sa raison et son
-  autorisation (piste d'audit, `1-La Gestion de la Configuration (2026).pptx`, diapo 12) ; l'un
+  autorisation (piste d'audit) ; l'un
   des trois introuvable est un constat. Un écart au processus n'est conforme que s'il a une raison
   annoncée et l'accord de l'utilisateur, sinon c'est un constat (`.claude/politique-qualite.md` ;
-  cours MGL805, `2- Politiques Processus.pptx`, diapos 14 et 21 : solides arguments avant
-  d'accepter une déviation, adaptation approuvée par le propriétaire du processus).
-- Écris l'objectif de la revue avant de la mener, choisi parmi ceux du cours (identifier les
+  exiger de solides arguments avant d'accepter une déviation, adaptation approuvée par le propriétaire du processus).
+- Écris l'objectif de la revue avant de la mener, choisi parmi les objectifs usuels (identifier les
   défauts, mesurer la qualité d'un document, fixer des critères de déclenchement ou d'achèvement,
-  donner un retour rapide, etc.), et reporte-le dans « Type de revue et périmètre » (cours MGL805,
-  `3-Revues et Audits(2026).pdf`, p. 10, d'après Gilb et IEEE 1028-2008).
+  donner un retour rapide, etc.), et reporte-le dans « Type de revue et périmètre ».
 - Dans « Mesures », note séparément le temps de préparation et le temps de réunion (examen) et,
   pour chaque anomalie, l'effort d'identification et de correction, afin de relier effort, nombre
-  et gravité des anomalies (cours MGL805, `3-Revues et Audits(2026).pdf`, p. 45 et 47).
+  et gravité des anomalies.
 - Choisis « À reprendre puis nouvelle revue » seulement pour une anomalie majeure ou un
   changement qui dégrade la santé du code ; un changement qui l'améliore nettement est accepté
   même imparfait. Toute remarque sans règle ni source violée est une préférence : marque-la

@@ -15,8 +15,8 @@ qui en révèlent.
 **Boîte noire (à partir du comportement attendu)**
 - Classes d'équivalence : une valeur par classe valide et par classe invalide (ex. un pourcentage
   borné 50–90 → en dessous, dedans, au-dessus, et le type invalide).
-- Valeurs frontières : juste en dessous, sur, juste au-dessus de chaque borne (limites Discord :
-  longueurs de texte, nombre de champs d'embed, rate limits ; bornes des réglages).
+- Valeurs frontières : juste en dessous, sur, juste au-dessus de chaque borne (limites de l'API ou de la
+  plateforme : longueurs de texte, nombre de champs, quotas ; bornes des réglages).
 - Tables de décision / causes-effets pour les règles combinées (permissions × rôle × état du module).
 
 **Boîte blanche (à partir de la structure)**
@@ -56,9 +56,6 @@ pour chaque bug corrigé ; aucun test ignoré ni `todo!()` restant.
 
 ## Références (vérifiées le 2026-11-08)
 
-- Cours MGL805 (A. April, M. Dupuis), dossier `AQL/12 septembre/` : `4-Les tests(2026).pdf`,
-  `5a - Cours 11 Tests boite blanche.pdf`, `5b - Mccabe.pdf`, `Complexité cyclomatique.pdf`.
-  Les numéros de page sont ceux du PDF (dans `5a`, une page porte deux diapos).
 - NIST SP 500-235, « Structured Testing: A Testing Methodology Using the Cyclomatic Complexity
   Metric » (Watson, McCabe, 1996) : https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-235.pdf
   (pages citées par section et numéro de page imprimé).
@@ -69,8 +66,7 @@ pour chaque bug corrigé ; aucun test ignoré ni `todo!()` restant.
 
 - Calcule V(G) par arêtes - nœuds + 2, seule formule valable dans tous les cas ; n'emploie
   « décisions + 1 » que si toutes les décisions sont binaires, et le nombre de régions que si les
-  arêtes du graphe ne se croisent pas (cours MGL805, `Complexité cyclomatique.pdf`, p. 20 ;
-  `5b - Mccabe.pdf`, p. 10). Pour V(G) supérieur à 10, exige un découpage ou une justification
+  arêtes du graphe ne se croisent pas. Pour V(G) supérieur à 10, exige un découpage ou une justification
   écrite du dépassement ; seule exemption raisonnable : une fonction réduite à une unique décision
   multivoie (équivalent d'un `match`) dont chaque branche est simple (NIST SP 500-235, section 2.5,
   p. 15-16 ; section 12.2). Signale aussi tout diff qui fait passer une fonction au-dessus de 10
@@ -78,18 +74,16 @@ pour chaque bug corrigé ; aucun test ignoré ni `todo!()` restant.
 - Quand une fonction enchaîne des décisions, ne te contente pas de la couverture des branches :
   demande les V(G) chemins de base, un test nommé par chemin. Deux tests peuvent couvrir toutes les
   branches et laisser passer une erreur que seuls les chemins indépendants révèlent (deux `if`
-  successifs qui s'annulent : NIST SP 500-235, section 5.2, figure 5-1, p. 33 ; division par zéro :
-  cours MGL805, `5a - Cours 11 Tests boite blanche.pdf`, p. 11). Un chemin de base infaisable est
-  listé avec la dépendance entre décisions qui l'explique (`5a`, p. 11 et 13 ; NIST, section 12.3).
+  successifs qui s'annulent : NIST SP 500-235, section 5.2, figure 5-1, p. 33 ; exemple : une division par zéro). Un chemin de base infaisable est
+  listé avec la dépendance entre décisions qui l'explique (NIST, section 12.3).
 - Pour chaque décision composée d'intégrité élevée, exhibe, condition par condition, la paire de
-  cas qui ne diffère que par cette condition et change la décision. Exemple du cours pour
+  cas qui ne diffère que par cette condition et change la décision. Exemple pour
   `a && (b || c)` : a par {1, 5}, b par {4, 6}, c par {4, 5} (numéros de lignes de la table de
-  vérité), soit 4 cas pour 3 conditions, donc N + 1 (cours MGL805, `5a - Cours 11 Tests boite
-  blanche.pdf`, p. 8 ; `4-Les tests(2026).pdf`, p. 32).
+  vérité), soit 4 cas pour 3 conditions, donc N + 1.
 - Fixe par écrit le seuil du score de mutation (mutants tués) avant de lancer `cargo mutants` :
-  le processus du cours définit le seuil avant d'exécuter les mutants (cours MGL805, `5a`, p. 21).
+  le seuil se définit avant d'exécuter les mutants.
   Ne classe un mutant « équivalent » qu'avec une justification écrite, l'équivalence étant
-  indécidable en général (`5a`, p. 23) ; tout `#[mutants::skip]` ou filtre d'exclusion présent
+  indécidable en général ; tout `#[mutants::skip]` ou filtre d'exclusion présent
   dans le diff doit porter sa raison, visible dans le code ou la configuration
   (https://mutants.rs/skip.html).
 - Interprète le code de sortie de `cargo mutants` : 0 tous les mutants viables attrapés, 2 des
@@ -101,10 +95,9 @@ pour chaque bug corrigé ; aucun test ignoré ni `todo!()` restant.
   test du comportement public attendu, pas un test calqué sur la mutation
   (https://mutants.rs/using-results.html).
 - Formule « Suffisant » seulement par rapport aux critères de sortie ci-dessus (le plan de test
-  fixe quand arrêter : suivi du plan, tendance des défauts résiduels, risque, profil d'usage réel ;
-  cours MGL805, `4-Les tests(2026).pdf`, p. 18) et jamais comme une absence de défaut : les tests
-  ne prouvent pas l'exactitude (`4-Les tests(2026).pdf`, p. 3) et une couverture élevée n'est
-  qu'un élément de confiance (`5a`, p. 15).
+  fixe quand arrêter : suivi du plan, tendance des défauts résiduels, risque, profil d'usage réel) et jamais comme une absence de défaut : les tests
+  ne prouvent pas l'exactitude et une couverture élevée n'est
+  qu'un élément de confiance.
 
 ## Format de sortie
 

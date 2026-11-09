@@ -11,7 +11,7 @@ Demande : $ARGUMENTS
 1. **Cadrage** — la question à trancher et les options. Pas d'options données → les tirer des
    issues ouvertes et des jalons (agent `chef-de-projet`, lecture seule).
 2. **Données** — ce qui existe : métriques métier (agent `observabilite`), thèmes des tickets
-   d'assistance (références seulement), avis `ux` ou `croissance` si la question les concerne.
+   d'assistance éventuels (références seulement), avis des agents spécialistes concernés.
 3. **Analyse** — agent `stratege` : SWOT si demandé ou si la question est stratégique, plus /
    moins par option, matrice coût / valeur, recommandation, hypothèses et données à récolter.
 4. **Présenter** les tableaux tels quels ; l'équipe décide.

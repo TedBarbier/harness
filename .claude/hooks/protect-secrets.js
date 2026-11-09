@@ -39,7 +39,7 @@ function hasPlaintextSecret(text) {
   return text.split(/^---\s*$/m).some((doc) => /^kind:\s*["']?Secret["']?\s*$/m.test(doc) && !/^sops:/m.test(doc));
 }
 
-// phenix-infra : état OpenTofu (contient des valeurs sensibles en clair) — jamais écrit par Claude.
+// Dépôt d'infra (exemple : `infra`) : état OpenTofu (contient des valeurs sensibles en clair) — jamais écrit par Claude.
 const TOFU_STATE = /\.tfstate(\.backup|\.\d+\.backup)?$/i;
 
 // Un fichier *.sops.(yaml|yml|json|env) doit être chiffré : bloc `sops` présent (YAML, JSON)

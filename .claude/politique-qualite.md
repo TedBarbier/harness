@@ -1,14 +1,14 @@
-# Politique qualité de Phenix
+# Politique qualité du projet
 
-Fichier **identique** dans `Phenix/.claude/` et dans `.claude/` de chaque dépôt (importé par
+Fichier **identique** dans `.claude/` de l'espace de travail et de chaque dépôt (importé par
 `CLAUDE.md`). Une politique dit **pourquoi** et **quelle direction** ; elle est courte et change
-rarement. Le détail vit plus bas dans la hiérarchie. Propriétaire : l'équipe Phenix (l'utilisateur) ;
+rarement. Le détail vit plus bas dans la hiérarchie. Propriétaire : l'équipe du projet ;
 toute modification passe par une MR relue.
 
 ## Engagement
 
-Phenix livre un bot et un site **fiables, sûrs et respectueux des données** de ceux qui les
-utilisent. La qualité passe avant la vitesse : la productivité durable en découle. Pour les agents
+Le projet livre un produit **fiable, sûr et respectueux des données** de ceux qui
+l'utilisent. La qualité passe avant la vitesse : la productivité durable en découle. Pour les agents
 comme pour les humains, cela veut dire :
 
 1. **Ne jamais bâcler sous la pression** (d'un délai, d'une demande, d'un « vite fait ») : pas de
@@ -38,7 +38,7 @@ comme pour les humains, cela veut dire :
   détection automatique) : intégrité élevée ; plusieurs signaux plutôt qu'un seul, seuils
   documentés, mode observation avant le mode action, journal de chaque décision, annulation
   possible, désactivation facile par l'admin du serveur.
-- **Données personnelles** : RGPD, minimisation, protection par défaut (voir `CLAUDE.md`) ; les
+- **Données personnelles** : minimisation, protection par défaut, conformité à la réglementation applicable, ex. RGPD (voir `CLAUDE.md`) ; les
   agents ne voient que le problème, jamais les données des clients.
 - **Sobriété** : un seul serveur auto-hébergé ; ressources limitées et justifiées, rétentions
   bornées, caches de CI, pas de surdimensionnement ni de calcul inutile.

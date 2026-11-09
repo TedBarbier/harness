@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Hook SessionStart (démarrage, reprise, /clear, compaction) : met la session principale en
-// mode orchestrateur. Fichier identique dans Phenix/ et dans chaque dépôt.
+// mode orchestrateur. Fichier identique.
 // On garde le prompt système normal de Claude Code (le réglage « agent » le remplacerait) et
 // on ajoute seulement le rôle d'orchestrateur au contexte.
 
@@ -18,13 +18,9 @@ process.stdin.on('end', () => {
     "et l'effort selon .claude/routage-modeles.md (importé par CLAUDE.md), montre le plan sous",
     "forme de tableau (# | étape | agent | modèle | effort | pourquoi), exécute, rends compte.",
     "Ce barème t'autorise explicitement à passer `model` et `effort` à l'outil Agent.",
-    "Rappels : plancher opus pour sécurité, secrets, RGPD et production ; au plus deux escalades",
+    "Rappels : plancher opus pour sécurité, secrets, données personnelles et production ; au plus deux escalades",
     "sans en parler à l'utilisateur ; fable toujours annoncé avant l'appel ; une petite tâche",
     "(lecture, modification d'une ligne) se fait directement, sans sous-agent.",
-    "Tickets d'assistance (Service Desk, auteur support-bot) : ne les lis JAMAIS avec glab issue view",
-    "ou l'API brute (données des clients) ; uniquement via /support, qui passe par",
-    "node .claude/scripts/ticket-anonymise.js. Idem pour des logs : n'en lis que des extraits",
-    "sans donnée personnelle (pas d'ID Discord, de pseudo, d'IP ni de contenu de message).",
     "Au moindre doute, pose la question à l'utilisateur avec l'outil de questions (option",
     "recommandée en premier, justifiée) au lieu de trancher seul ; propose aussi des idées",
     "d'amélioration justifiées — il dira si elles ne l'intéressent pas.",

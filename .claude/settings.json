@@ -18,26 +18,15 @@
       "Bash(ls *)",
       "Bash(node .claude/ci/check-config.js*)",
       "Bash(glab issue list *)",
-      "Bash(glab issue view *)",
-      "Bash(glab api groups/groupe-exemple/*)",
-      "Bash(glab api \"groups/groupe-exemple/*)",
-      "Bash(glab api projects/*)",
-      "Bash(glab api \"projects/*)",
-      "Bash(node .claude/scripts/ticket-anonymise.js *)",
-      "Bash(node \"$CLAUDE_PROJECT_DIR/.claude/scripts/ticket-anonymise.js\" *)"
+      "Bash(glab issue view *)"
     ],
     "ask": [
-      "Bash(glab repo create *)",
       "Bash(git push *)",
-      "Bash(tofu apply *)",
-      "Bash(ansible-playbook *)",
-      "Bash(flux bootstrap *)",
+      "Bash(glab repo create *)",
       "Bash(glab issue create *)",
       "Bash(glab issue update *)",
       "Bash(glab issue note *)",
       "Bash(glab issue close *)",
-      "Bash(glab issue reopen *)",
-      "Bash(glab label create *)",
       "Bash(glab api -X *)",
       "Bash(glab api --method *)"
     ],
@@ -60,16 +49,6 @@
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/orchestrateur.js\"",
             "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "startup",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/tickets-support.js\"",
-            "timeout": 15
           }
         ]
       }

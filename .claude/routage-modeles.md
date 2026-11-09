@@ -1,7 +1,7 @@
 # Routage des modèles et de l'effort (orchestration)
 
-Fichier **identique** dans `Phenix/.claude/` et dans `.claude/` de chaque dépôt (importé par
-`CLAUDE.md`). Le modifier dans `Phenix/` puis le recopier dans les 3 dépôts (`/maj-contexte`).
+Fichier **identique** dans `.claude/` de l'espace de travail et de chaque dépôt (importé par
+`CLAUDE.md`). Le modifier dans l'espace de travail puis le recopier dans chaque dépôt.
 
 La session principale est l'**orchestrateur** : elle découpe le travail, confie chaque étape à
 l'agent adapté et **choisit le modèle et l'effort** de chaque appel selon ce barème. Ce fichier
@@ -31,20 +31,15 @@ Effort : `low` < `medium` < `high` (tous les modèles) < `xhigh` < `max` (`opus`
 | `observabilite`   | `sonnet` | `medium` | métriques, règles d'alerte, tableaux de bord     |
 | `documentaliste`  | `sonnet` | `low`    | rédaction à partir du diff                       |
 | `chef-de-projet`  | `sonnet` | `medium` | découpage en issues, suivi d'avancement          |
-| `ux`              | `sonnet` | `high`   | parcours, textes, critères d'acceptation         |
-| `ui`              | `sonnet` | `high`   | templates, composants, accessibilité             |
 | `relecteur`       | `opus`   | `medium` | trouver les vrais bugs sans faux positifs        |
 | `securite`        | `opus`   | `high`   | une faille manquée coûte cher                    |
-| `vie-privee`      | `opus`   | `high`   | raisonnement RGPD nuancé                         |
-| `support`         | `opus`   | `medium` | tickets de clients : données personnelles, diagnostic |
 | `qualite`         | `opus`   | `medium` | pilotage AQL, indicateurs, feu vert de production |
 | `aql-tests`       | `sonnet` | `high`   | analyse méthodique de l'adéquation des tests     |
 | `aql-revues`      | `opus`   | `medium` | inspections et audits : jugement contre les sources |
 | `aql-ia`          | `opus`   | `medium` | sécurité des artefacts générés par l'IA          |
 | `nommage`         | `sonnet` | `medium` | application de règles écrites, recherche de cohérence |
-| `versions`        | `sonnet` | `medium` | lecture de changelogs, verdict sur les MR Renovate, préparation de release (plancher `opus` si sécurité / production) |
+| `versions`        | `sonnet` | `medium` | lecture de changelogs, verdict sur les MR de dépendances, préparation de release (plancher `opus` si sécurité / production) |
 | `stratege`        | `opus`   | `medium` | SWOT, coût / valeur : jugement et hypothèses     |
-| `croissance`      | `opus`   | `medium` | positionnement, plan d'actions, règles Discord / RGPD |
 
 ## Barème par type de tâche (surcharge à l'appel)
 
@@ -53,7 +48,6 @@ Effort : `low` < `medium` < `high` (tous les modèles) < `xhigh` < `max` (`opus`
 | Explorer, chercher, lister, résumer des logs (agent `Explore` ou autre) | `haiku`  | `low`    |
 | Mécanique : renommage, ligne de CHANGELOG, reformatage, copie de fichiers | `haiku`  | `medium` |
 | Documentation                                                      | `sonnet` | `low`    |
-| Conception ou audit d'un parcours, interface, message du bot (`/revue-ux`) | `sonnet` | `high` |
 | Planification en issues, point d'avancement (`/planifier`, `/point-projet`) | `sonnet` | `medium` |
 | Diagnostic de pipeline CI (`/pipeline`)                            | `sonnet` | `medium` |
 | Tests (phase rouge) et code minimal (phase verte) selon un plan validé | `sonnet` | `medium`/`high` |
@@ -61,17 +55,16 @@ Effort : `low` < `medium` < `high` (tous les modèles) < `xhigh` < `max` (`opus`
 | Plan d'une fonctionnalité, d'un module, d'un composant             | `opus`   | `high`   |
 | Revue de diff (gros diff ou zone sensible : `high`)                | `opus`   | `medium` |
 | Sécurité, secrets, RGPD, données personnelles                      | `opus`   | `high`   |
-| Tri des tickets d'assistance (`/support`) — contiennent des données personnelles | `opus` | `medium` |
 | Audit qualité (`/qualite`) ; feu vert de mise en production : effort `high` | `opus` | `medium` |
 | Inspection formelle d'un artefact critique (`/inspection`)          | `opus`   | `high`   |
-| SWOT, plus / moins, coût / valeur (`/priorites`) ; conseils de croissance (`/croissance`) | `opus` | `medium` |
+| SWOT, plus / moins, coût / valeur (`/priorites`) | `opus` | `medium` |
 | Changement touchant la production réelle (réseau, stockage, accès, migration destructive, plan de `tofu apply` / playbook) | `opus` | `high` |
 | Incident de production (`/incident`)                               | `opus`   | `high`   |
 | Décision d'architecture transverse et difficile à défaire, ou problème toujours non résolu après `opus` `xhigh` | `fable` | `high` |
 
 ## Règles
 
-1. **Plancher** : jamais en dessous de `opus` pour la sécurité, les secrets, le RGPD, la
+1. **Plancher** : jamais en dessous de `opus` pour la sécurité, les secrets, les données personnelles, la
    production réelle et les migrations destructives, même si la tâche paraît petite.
 2. **Escalade** : un échec réel (test rouge inexpliqué après correction, verdict bloquant
    répété du relecteur, sortie incohérente) → d'abord l'effort d'un cran, puis le modèle
