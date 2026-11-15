@@ -8,7 +8,9 @@ const fs = require('fs');
 
 const SECRET_PATTERNS = [
   /(^|[\\/])\.env(\.[^\\/]*)?$/i, // .env, .env.local… (.env.example autorisé plus bas)
-  /\.(pem|key|p12|pfx|jks|keystore)$/i,
+  /\.(key|p12|pfx|jks|keystore)$/i,
+  // .pem : clé privée par défaut, sauf nom de certificat public (ca, cert, chain, bundle…)
+  /^(?!.*(^|[\\/._-])(ca|cacert|cert|certs|certificate|chain|fullchain|bundle|root|intermediate|trust)[^\\/]*\.pem$).*\.pem$/i,
   /(^|[\\/])id_(rsa|ed25519|ecdsa|dsa)$/i, // clés privées SSH (les .pub sont publiques)
   /(^|[\\/])(credentials|secrets?)\.(json|ya?ml|toml)$/i,
   /\.agekey$/i, // clé privée age (SOPS)

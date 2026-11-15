@@ -29,6 +29,14 @@ test('protect-secrets : Secret Kubernetes en clair vs chiffré', () => {
   assert.ok(secrets.raisonEcriture('gitops/db.sops.yaml', { content: 'kind: ConfigMap\n' }), 'SOPS non chiffré');
 });
 
+test('protect-secrets : .pem — clés refusées, certificats publics autorisés', () => {
+  for (const f of ['privkey.pem', 'server.pem', 'tls/key.pem', 'id.pem']) assert.ok(secrets.raisonEcriture(f, { content: 'x' }), f);
+  for (const f of ['ca-bundle.pem', '/etc/ssl/cert.pem', 'fullchain.pem', 'homelab-root-ca.pem', 'certs/chain.pem', 'tls-ca-bundle.pem']) {
+    assert.equal(secrets.raisonEcriture(f, { content: 'x' }), null, f);
+  }
+  assert.equal(secrets.raisonBash('cat a.crt b.crt > ~/.config/homelab/ca-bundle.pem'), null);
+});
+
 test('protect-secrets : lectures', () => {
   assert.ok(secrets.raisonLecture('.env'));
   assert.ok(secrets.raisonLecture('/home/u/.ssh/id_rsa'));
