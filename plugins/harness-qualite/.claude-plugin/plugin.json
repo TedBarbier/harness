@@ -1,0 +1,8 @@
+{
+  "name": "harness-qualite",
+  "version": "0.1.0",
+  "description": "Assurance qualité logicielle : audits, inspections, tests, sécurité des artefacts IA.",
+  "author": { "name": "Ted Barbier" },
+  "repository": "https://gitlab.com/TedBarbier/harness",
+  "license": "MIT"
+}

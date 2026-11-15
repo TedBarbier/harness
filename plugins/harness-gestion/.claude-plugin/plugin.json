@@ -1,0 +1,8 @@
+{
+  "name": "harness-gestion",
+  "version": "0.1.0",
+  "description": "Gestion de projet GitLab : issues, jalons, priorisation, nouveaux dépôts.",
+  "author": { "name": "Ted Barbier" },
+  "repository": "https://gitlab.com/TedBarbier/harness",
+  "license": "MIT"
+}
