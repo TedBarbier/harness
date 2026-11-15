@@ -1,0 +1,27 @@
+{
+  "description": "Garde-fous du harness : protection des secrets (deny) et accord avant toute action réelle (ask).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit|Read|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/protect-secrets.js\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/garde-commandes.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

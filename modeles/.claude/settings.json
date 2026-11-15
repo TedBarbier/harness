@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "extraKnownMarketplaces": {
+    "harness": {
+      "source": { "source": "git", "url": "https://gitlab.com/TedBarbier/harness.git" }
+    }
+  },
+  "enabledPlugins": {
+    "harness-core@harness": true,
+    "harness-infra@harness": false,
+    "harness-qualite@harness": false,
+    "harness-gestion@harness": false
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch *)",
+      "Bash(glab mr list *)",
+      "Bash(glab mr view *)",
+      "Bash(glab issue list *)",
+      "Bash(glab issue view *)",
+      "Bash(glab ci status *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr checks *)",
+      "Bash(tofu fmt *)",
+      "Bash(tofu validate *)",
+      "Bash(tofu plan *)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard *)",
+      "Bash(glab repo delete *)",
+      "Bash(gh repo delete *)"
+    ]
+  }
+}

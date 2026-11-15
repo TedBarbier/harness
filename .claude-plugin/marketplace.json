@@ -1,0 +1,29 @@
+{
+  "name": "harness",
+  "owner": { "name": "Ted Barbier" },
+  "metadata": {
+    "description": "Harness Claude Code de Ted : garde-fous, revue, infra, qualité et gestion de projet, activables par projet."
+  },
+  "plugins": [
+    {
+      "name": "harness-core",
+      "source": "./plugins/harness-core",
+      "description": "Garde-fous (secrets, commandes réelles), relecture, sécurité, architecture, nommage, versions et releases. À activer partout."
+    },
+    {
+      "name": "harness-infra",
+      "source": "./plugins/harness-infra",
+      "description": "Infra : OpenTofu, Ansible, Kubernetes/GitOps, CI, observabilité. Homelab, FSAE, Oracle."
+    },
+    {
+      "name": "harness-qualite",
+      "source": "./plugins/harness-qualite",
+      "description": "Assurance qualité logicielle (AQL) : audits, inspections, adéquation des tests, sécurité des artefacts générés par l'IA."
+    },
+    {
+      "name": "harness-gestion",
+      "source": "./plugins/harness-gestion",
+      "description": "Gestion de projet GitLab : planification en issues, points d'avancement, priorisation, création de dépôts."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "harness-infra",
+  "version": "0.1.0",
+  "description": "Infra : OpenTofu, Ansible, Kubernetes/GitOps, CI, observabilité.",
+  "author": { "name": "Ted Barbier" },
+  "repository": "https://gitlab.com/TedBarbier/harness",
+  "license": "MIT"
+}

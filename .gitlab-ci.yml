@@ -1,0 +1,9 @@
+# Contrôle du harness à chaque MR et sur la branche par défaut
+check:
+  image: docker.io/library/node:24-alpine
+  script:
+    - node --test tests/*.test.js
+    - node ci/check-config.js
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
