@@ -3,7 +3,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Write|Edit|NotebookEdit|Read|Bash",
+        "matcher": "Write|Edit|NotebookEdit|Read|Grep|Bash",
         "hooks": [
           {
             "type": "command",
