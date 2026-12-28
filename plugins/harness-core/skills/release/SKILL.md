@@ -10,11 +10,15 @@ Dépôt et niveau : $ARGUMENTS
 
 Appuie le principe « un défaut doit être trouvé par un pair ou un outil » : la version et le
 CHANGELOG viennent d'un outil existant, pas d'un calcul à la main. **Début** : des changements
-fusionnés sur `Prod` depuis le dernier tag. **Fin** : une MR de release relue ; le tag n'est
+fusionnés sur la branche de livraison depuis le dernier tag. **Fin** : une MR de release relue ; le tag n'est
 posé qu'après son accord.
 
-1. **État** — dépôt propre, sur `Prod` à jour ; dernier tag (`git describe --tags --abbrev=0`) ;
-   pipeline de `Prod` vert (`glab ci status`). Rouge → diagnostiquer la CI d'abord, on ne publie pas.
+**Branche de livraison** (`<livraison>` plus bas) : celle que nomme le `CLAUDE.md` du dépôt, sinon la
+branche par défaut de la forge (`git ls-remote --symref origin HEAD`). Ne la suppose jamais. Pas de
+dépôt distant → la branche principale locale, en le disant.
+
+1. **État** — dépôt propre, sur `<livraison>` à jour ; dernier tag (`git describe --tags --abbrev=0`) ;
+   pipeline de `<livraison>` vert (`glab ci status`, ou `gh run list` sur GitHub). Rouge → diagnostiquer la CI d'abord, on ne publie pas.
 2. **Version et CHANGELOG** — git-cliff, lancé en conteneur (rien à installer sur le poste), image
    **épinglée** (jamais `latest` ; version exacte choisie et vérifiée sur le registre à la première
    mise en place, annotée `# renovate:` pour être suivie) :
@@ -31,7 +35,7 @@ posé qu'après son accord.
 4. **Cohérence entre dépôts** — une release de `app` (dépôt d'exemple) qui ajoute une variable
    `APP_*` ou un secret exige la MR `gitops` correspondante, **avant** que Flux ne
    tire la nouvelle image : indique l'ordre.
-5. **MR de release** — branche `chore/release-<version>` depuis `Prod` : `CHANGELOG.md` et, la version
+5. **MR de release** — branche `chore/release-<version>` depuis `<livraison>` : `CHANGELOG.md` et la version
    déclarée par le projet s'il en a une (`Cargo.toml`, `package.json`, `pyproject.toml`…) ; une MR (skill `/mr`).
    Commit `chore(release): publier <version>`.
 6. **Tag** — après fusion et **accord explicite** : `git tag -a v<version>` puis `git push` du

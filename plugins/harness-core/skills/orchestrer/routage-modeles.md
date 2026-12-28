@@ -1,7 +1,7 @@
 # Routage des modèles et de l'effort (orchestration)
 
-Référence du skill `/orchestrer` (plugin `harness-core`), lue à la demande : rien n'est chargé
-à chaque session.
+Référence du skill `/orchestrer` (plugin `harness-core`), lue à la demande. À chaque session, seul
+le résumé `hooks/orchestration.md` est chargé.
 
 La session principale est l'**orchestrateur** : elle découpe le travail, confie chaque étape à
 l'agent adapté et **choisit le modèle et l'effort** de chaque appel selon ce barème. Ce fichier
@@ -29,7 +29,7 @@ Effort : `low` < `medium` < `high` (tous les modèles) < `xhigh` < `max` (`opus`
 | `devops`          | `sonnet` | `high`   | manifests, rôles, CI suivant des règles écrites  |
 | `observabilite`   | `sonnet` | `medium` | métriques, règles d'alerte, tableaux de bord     |
 | `chef-de-projet`  | `sonnet` | `medium` | découpage en issues, suivi d'avancement          |
-| `relecteur`       | `opus`   | `medium` | trouver les vrais bugs sans faux positifs        |
+| `relecteur`       | `sonnet` | `medium` | presque aussi bon qu'`opus` en revue, bien moins cher ; `opus` si zone sensible (règle 1) |
 | `securite`        | `opus`   | `high`   | une faille manquée coûte cher                    |
 | `qualite`         | `opus`   | `medium` | pilotage AQL, indicateurs, feu vert de production |
 | `aql-tests`       | `sonnet` | `high`   | analyse méthodique de l'adéquation des tests     |
@@ -51,7 +51,8 @@ Effort : `low` < `medium` < `high` (tous les modèles) < `xhigh` < `max` (`opus`
 | Tests (phase rouge) et code minimal (phase verte) selon un plan validé | `sonnet` | `medium`/`high` |
 | Manifests, rôles Ansible, OpenTofu sans impact production          | `sonnet` | `high`   |
 | Plan d'une fonctionnalité, d'un module, d'un composant             | `opus`   | `high`   |
-| Revue de diff (gros diff ou zone sensible : `high`)                | `opus`   | `medium` |
+| Revue de diff ordinaire (gros diff : `high`)                       | `sonnet` | `medium` |
+| Revue de diff sensible (sécurité, données personnelles, production) | `opus`   | `medium`/`high` |
 | Sécurité, secrets, RGPD, données personnelles                      | `opus`   | `high`   |
 | Audit qualité (`/qualite`) ; feu vert de mise en production : effort `high` | `opus` | `medium` |
 | Inspection formelle d'un artefact critique (`/inspection`)          | `opus`   | `high`   |
@@ -75,6 +76,7 @@ Effort : `low` < `medium` < `high` (tous les modèles) < `xhigh` < `max` (`opus`
    se fait directement, sans sous-agent.
 6. **Traçabilité** : le plan d'orchestration annonce, pour chaque étape, l'agent, le modèle et
    l'effort choisis ; le compte rendu final signale toute escalade et sa raison.
-7. **Orchestration à la demande** : la session principale n'est orchestrateur que via `/orchestrer`
-   (pas de mode imposé à chaque session). Modèle et effort de la session : `/model`, `/effort`, ou
+7. **Orchestration automatique** : la session principale est orchestrateur d'office, par le hook
+   `SessionStart` qui charge `hooks/orchestration.md`. Pour la couper : `HARNESS_ORCHESTRATION=off`
+   dans `env` des réglages. Modèle et effort de la session : `/model`, `/effort`, ou
    `.claude/settings.local.json` du projet.
