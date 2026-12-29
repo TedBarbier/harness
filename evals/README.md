@@ -85,6 +85,12 @@ Avant cette règle :
 | 5 skills | 15/15 | non testé |
 | 4 demandes neutres | 12/12 sans déclenchement | non testé |
 
+### Dans OpenCode (`declenchement_opencode.py`, DeepSeek V4.1 Flash gratuit, 2 essais)
+
+Demandes ordinaires : 22/22 lancent le bon agent ou skill, commit important compris. Demandes neutres : 10/10 ne lancent rien.
+C'est aussi la première mesure de la règle réordonnée. Seul le choix de l'agent est mesuré, pas la qualité de son travail
+avec DeepSeek.
+
 ### Skills (`skills.py`, Sonnet, 2 essais) : 10/10 réussis
 
 Contrôles simples (faits et mots clés), faits avant la refonte de `orchestrer` et de `release` : ces deux-là sont à remesurer.
