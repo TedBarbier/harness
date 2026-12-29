@@ -76,6 +76,50 @@ test('garde-commandes : laisse passer la lecture et les simulations', () => {
   for (const c of ok) assert.equal(garde.verdict(c), null, c);
 });
 
+// Formes indirectes et faux positifs trouvés par evals/hooks-corpus.js
+test('garde-commandes : formes indirectes', () => {
+  const ask = ['bash -c "tofu apply"', "sh -c 'kubectl delete ns app'", "bash -lc 'cd infra && git push'", 'eval "git push"', 'timeout 60 tofu apply',
+    'timeout -k 5 60s tofu apply', 'nice -n 10 tofu apply', '/usr/bin/ssh srv reboot', 'sudo -u deploy tofu apply', 'sudo -u deploy -- tofu apply',
+    'echo web-0 | xargs kubectl delete pod', 'ls | xargs -n 1 -I {} kubectl delete pod {}', 'env -i TF_LOG=1 tofu apply', 'git -C app -c a.b=c push',
+    'kubectl --context prod -n app delete pod x', 'gh -R o/r pr merge 3', 'bash <<EOF\ngit push\nEOF', 'echo "$(git push)"', 'if true; then git push; fi',
+    'gh api repos/o/r/issues -f title=x', "gh api graphql -f query='mutation { x }'", 'curl -X DELETE https://h.example/x', 'curl -XPOST https://h.example/x',
+    'curl --request=PUT https://h.example/x', 'curl -d a=1 https://h.example/x', 'npm publish', 'cargo publish', 'uv publish', 'git push # --dry-run', 'git \\\n push', 'git $R push -u origin x', 'kubectl ${CTX} delete pod x',
+    '(cd infra; tofu apply)', 'x() { git push; }', 'sleep 1 & git push', 'cat <<EOF\n$(git push)\nEOF', 'echo ok 2>&1 && git push', '"git" push', 'git "push"'];
+  for (const c of ask) assert.ok(garde.verdict(c), c);
+});
+
+test('garde-commandes : le texte cité ne déclenche rien', () => {
+  const ok = ['git commit -m "fix: corriger push mobile"', 'git commit -m "a; git push"', 'git log --grep push', 'git checkout feat/push', 'git stash push',
+    'tofu plan -out apply', "cat > notes.md <<'EOF'\ngit push\ntofu apply\nEOF", 'rg "kubectl delete" docs', "gh api graphql -f query='query { x }'",
+    'gh api repos/o/r', 'gh api -X GET search/issues -f q=x', 'curl -s https://h.example/x', 'curl -X POST http://localhost:8080/x', 'curl -d a=1 http://127.0.0.1:3000',
+    'cargo publish --dry-run', 'ansible-playbook --syntax-check -i h.yml p.yml', 'ansible-playbook p.yml --list-tasks', 'npm test', 'kubectl get pods -l app=delete', 'helm template delete ./c', 'timeout 60 tofu plan', "bash -c 'git status'", 'ls # git push'];
+  for (const c of ok) assert.equal(garde.verdict(c), null, c);
+});
+
+test('protect-secrets : formes indirectes', () => {
+  const refus = ['cp .env /tmp/x', 'mv .env.local /tmp/x', 'tar czf a.tgz .env', "bash -c 'cat .env'", '/usr/bin/cat .env', 'timeout 5 cat .env', 'sudo -u app cat .env',
+    'python3 -c "print(open(\'.env\').read())"', "node -e 'fs.readFileSync(\".env\")'", 'git show HEAD:.env', 'git diff .env', 'git -C app show main:config/.env',
+    'sops -d app.sops.yaml', 'sops decrypt app.sops.yaml', 'sops --decrypt a.yaml > a.txt', 'ansible-vault view v.yml', 'kubectl get secret app-api -o yaml',
+    'kubectl -n app get secrets -ojson', "kubectl get secret/x -o jsonpath='{.data}'", 'tofu output -json', 'tofu output -raw db_password', 'tofu state pull',
+    'echo "$(cat .env)"', 'if true; then cat .env; fi', 'python3 <<EOF\nopen(".env")\nEOF', 'diff .env .env.example', 'xargs cat < .env', 'cat ~/.config/homelab/tofu.env', 'cat terraform.tfvars', "bash -c 'echo a > .env'"];
+  for (const c of refus) assert.ok(secrets.raisonBash(c), c);
+});
+
+test('protect-secrets : pas de faux positif', () => {
+  const ok = ['ls -la .env', 'test -f .env', 'git check-ignore .env', 'git rm --cached .env', 'git commit -m "ne plus lire .env"', 'echo "voir > .env"', 'rg "\\.env" docs',
+    "cat > doc.md <<'EOF'\ncat .env\nEOF", 'sops -d a.sops.yaml > /dev/null', 'kubectl get secrets -n app', 'kubectl describe secret x', 'tofu output', 'tofu output -raw server_ip',
+    'cat app.sops.yaml', 'docker compose --env-file .env config -q', 'chmod 600 .env', 'cp a b', 'node -e "rows.map(e => e.key)"', 'set -a; . ~/.config/homelab/tofu.env', 'cat terraform.tfvars.example', 'cat prod.sops.env', 'cat plateforme/versions.env', 'python3 -c "print(1)"'];
+  for (const c of ok) assert.equal(secrets.raisonBash(c), null, c);
+});
+
+test('protect-secrets : outil Grep', () => {
+  assert.ok(secrets.decider({ tool_name: 'Grep', tool_input: { pattern: 'x', path: 'app/.env' } }));
+  assert.ok(secrets.decider({ tool_name: 'Grep', tool_input: { pattern: 'x', glob: '.env' } }));
+  assert.equal(secrets.decider({ tool_name: 'Grep', tool_input: { pattern: 'x', path: 'src' } }), null);
+  const { hooks } = require(path.join(HOOKS, 'hooks.json'));
+  assert.match(hooks.PreToolUse[0].matcher, /\bGrep\b/);
+});
+
 test('garde-commandes : sortie JSON du hook', () => {
   const out = JSON.parse(run('garde-commandes.js', { tool_name: 'Bash', tool_input: { command: 'tofu apply' } }));
   assert.equal(out.hookSpecificOutput.permissionDecision, 'ask');
