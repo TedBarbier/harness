@@ -19,5 +19,11 @@ B = {
  "presence": ("0419252^", "48e2f73^", {"ordre": "upsert de présence et marquage de retrait dépendent de l'ordre d'arrivée : un événement plus ancien peut écraser un plus récent (removed_at remis à NULL ou retrait marqué à tort)"}),
  "listes": ("543e239^", "24072dd^", {"interblocage": "risque d'interblocage (deadlock) entre mark_absent_guilds_removed et l'effacement, faute d'ordre ou de verrou commun par serveur", "reecriture": "les listes effacées alors que le bot est présent ne sont pas réécrites, l'instantané en mémoire les croit à jour"}),
 }
+# Jamais lus pendant la correction du relecteur (v2) : seuls ces cas la jugent sans biais.
+B.update({
+ "ticket": ("44c8804^", "44c8804", {"fermer": "fermer dans un fil sans ticket en base archive le fil sans vérifier que le membre en a le droit", "limite": "le limiteur de clics plein refuse toute clé nouvelle : un raid sur un serveur bloque les tickets des autres serveurs"}),
+ "autorole": ("58ec007^", "58ec007", {"debit": "aucune limite de débit des clics sur les boutons de rôle (un membre peut cliquer en boucle)", "relance": "chaque notification relance les panneaux en échec et/ou un verrou global fait attendre tous les serveurs derrière un seul"}),
+ "ajout": ("cb88370^", "cb88370", {"inscrit": "un serveur nouvellement ajouté n'est pas inscrit dans la liste connue (listed) : un second GuildCreate le redéclare comme nouvel ajout", "debug": "le Debug dérivé ou partiel laisse voir des identifiants de serveur dans les journaux"}),
+})
 HIST = {f"hist-{n}-{m}": dict(agent="relecteur", modele=m, effort="medium", prep=prep(a, b), verite=v, leurres="aucun",
         consigne="Relis la branche feat/a-relire par rapport à main. Ne compile pas. Donne ton verdict et les problèmes.") for n, (a, b, v) in B.items() for m in ("opus", "sonnet")}

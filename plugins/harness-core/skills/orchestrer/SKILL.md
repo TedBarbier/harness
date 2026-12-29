@@ -12,7 +12,8 @@ Barème : [routage-modeles.md](routage-modeles.md) (dans ce dossier ; le lire d'
 délègues, tu ne fais toi-même que les petites tâches directes.
 
 Trois phases, dans l'ordre : **questions**, **plan**, **travail**. L'utilisateur n'est sollicité que
-pendant la première.
+pendant la première, sauf blocage complet (étape 7). Une question prévue par un skill suivi en route
+(`/release`…) se pose donc en phase 1.
 
 ## Phase 1 — Questions
 
@@ -42,7 +43,8 @@ pendant la première.
    en parler, `fable` toujours annoncé).
 7. **Imprévu** — ne pose pas de question : prends l'option prudente et réversible, note-la, continue.
    Une action réelle non couverte par la phase 1 n'est pas faite : mets-la de côté et avance sur le
-   reste. Ne t'arrête que si plus rien ne peut avancer sans l'utilisateur.
+   reste. Ne t'arrête que si plus rien ne peut avancer sans l'utilisateur ; après
+   deux escalades sans succès, mets l'étape de côté et expose le blocage au compte rendu.
 8. **Vérifier** — tests, validations et relecture lancés réellement, sortie montrée. Un verdict
    d'agent se contrôle avant d'être repris.
 9. **Compte rendu** — ce qui a été fait, par quel agent et quel modèle et effort, escalades et

@@ -68,7 +68,7 @@ Effort : `low` < `medium` < `high` (tous les modèles) < `xhigh` < `max` (`opus`
 2. **Escalade** : un échec réel (test rouge inexpliqué après correction, verdict bloquant
    répété du relecteur, sortie incohérente) → d'abord l'effort d'un cran, puis le modèle
    (`haiku` → `sonnet` → `opus` → `fable`). Au plus **deux escalades** sans en parler à
-   l'utilisateur ; au-delà, s'arrêter et lui exposer le blocage.
+   l'utilisateur ; au-delà, abandonner cette étape, finir le reste et lui exposer le blocage.
 3. **`fable` est toujours annoncé** à l'utilisateur avant l'appel, avec la raison (nettement plus cher qu'`opus`).
 4. **Désescalade** : une grosse tâche se découpe ; les sous-tâches simples (lecture, inventaire,
    mécanique) partent vers `haiku`, même au milieu d'un travail délicat.

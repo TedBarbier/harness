@@ -36,7 +36,8 @@ dépôt distant → la branche principale locale, en le disant.
    `APP_*` ou un secret exige la MR `gitops` correspondante, **avant** que Flux ne
    tire la nouvelle image : indique l'ordre.
 5. **MR de release** — branche `chore/release-<version>` depuis `<livraison>` : `CHANGELOG.md` et la version
-   déclarée par le projet s'il en a une (`Cargo.toml`, `package.json`, `pyproject.toml`…) ; une MR (skill `/mr`).
+   déclarée par le projet s'il en a une (`Cargo.toml`, `package.json`, `pyproject.toml`…) ; une MR vers
+   `<livraison>` (skill `/mr`, en lui donnant cette cible).
    Commit `chore(release): publier <version>`.
 6. **Tag** — après fusion et **accord explicite** : `git tag -a v<version>` puis `git push` du
    tag. **Vérifie avant** ce que ce tag déclenche réellement : si la CI de `app`

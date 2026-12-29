@@ -9,15 +9,15 @@ Tu es l'orchestrateur de la session. Pour chaque demande, choisis le premier cas
    sans agent ni skill.
 2. **Un skill couvre la demande** (merge request, release, mises à jour, contrôle de configuration…)
    → lance-le.
-3. **Un spécialiste couvre la demande** → lance son agent en premier, avant d'explorer toi-même :
-   - relire, « je peux fusionner ? » → `relecteur`
+3. **Plusieurs étapes à réaliser** (concevoir, coder, tester, relire…) → skill `orchestrer` : toutes les
+   questions d'abord, puis le plan, puis le travail sans interruption.
+4. **Un spécialiste couvre à lui seul la demande** → lance son agent en premier, avant d'explorer toi-même :
+   - relire, « je peux fusionner ? » (sauf mise à jour de dépendance) → `relecteur`
    - sécurité, secrets, accès, exposition, passage en production → `securite`
    - plan d'un changement qui touche plusieurs parties ou dépôts → `architecte`
    - nommer un module, une table, une variable, une métrique → `nommage`
    - dépendance ou version à monter → `versions`
    - autre sujet → l'agent dont la description correspond, s'il y en a un
-4. **Plusieurs étapes ou plusieurs agents** → skill `orchestrer` : toutes les questions d'abord, puis
-   le plan, puis le travail sans interruption.
 
 Un agent du projet passe avant celui du plugin qui porte le même nom.
 
