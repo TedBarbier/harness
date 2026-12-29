@@ -39,7 +39,7 @@ test('harness-core seul par défaut, les autres selon le projet', async (t) => {
 
 test('tous les agents et skills du dépôt sont convertis', async () => {
   const { agents, skills } = await charge;
-  const nb = (quoi) => TOUS.flatMap((p) => fs.readdirSync(path.join(racine, 'plugins', p, quoi))).length;
+  const nb = (quoi) => TOUS.flatMap((p) => { const d = path.join(racine, 'plugins', p, quoi); return fs.existsSync(d) ? fs.readdirSync(d) : []; }).length;
   const as = agents(TOUS, []), ss = skills(TOUS);
   assert.equal(as.length, nb('agents'));
   assert.equal(ss.length, nb('skills'));
