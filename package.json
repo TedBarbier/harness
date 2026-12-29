@@ -1,0 +1,8 @@
+{
+  "name": "harness-opencode",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Le harness Claude Code de Ted, chargé dans OpenCode à partir des mêmes fichiers.",
+  "license": "MIT",
+  "exports": { ".": "./opencode/index.mjs" }
+}

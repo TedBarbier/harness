@@ -1,6 +1,6 @@
 {
   "name": "harness-core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Garde-fous (secrets, commandes réelles), relecture, sécurité, architecture, nommage, versions et releases.",
   "author": { "name": "Ted Barbier" },
   "repository": "https://gitlab.com/TedBarbier/harness",

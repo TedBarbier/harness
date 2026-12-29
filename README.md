@@ -27,6 +27,24 @@ l'ouverture du projet, y compris sur un hôte distant (VM homelab, connexion SSH
 
 Les hooks demandent `node` sur la machine où tourne Claude Code.
 
+## OpenCode
+
+Le même dépôt est aussi un plugin OpenCode (V2, essayé avec la 2.5.1) qui lit les fichiers de `plugins/` :
+
+```bash
+opencode plugin add 'git+https://gitlab.com/TedBarbier/harness.git#main'
+```
+
+- `harness-core` est actif partout. Les autres suivent `enabledPlugins` du projet (`.claude/settings.json`), comme avec
+  Claude Code. Les agents du projet (`.claude/agents/`) sont chargés aussi et passent avant ceux du harness.
+- Tous les agents prennent le modèle de la session.
+- `protect-secrets` refuse et `garde-commandes` demande l'accord, avec le même code. **En mode automatique** (`--auto`, accès
+  complet), OpenCode approuve lui-même ces demandes : seuls les refus de `protect-secrets` tiennent encore.
+  Pour les refuser net dans ce cas, déclarer le plugin avec une option dans `opencode.jsonc` :
+  `{ "package": "git+https://gitlab.com/TedBarbier/harness.git#main", "options": { "actionsReelles": "deny" } }`.
+- OpenCode suit la branche `main` : vérification au démarrage puis toutes les 24 h.
+- `CLAUDE.md` est lu par OpenCode s'il n'y a pas d'`AGENTS.md` au même endroit.
+
 ## Garde-fous
 
 - `protect-secrets` **refuse** : écriture, lecture ou commande Bash qui touche `.env*`, clés
@@ -47,7 +65,7 @@ demandent toujours l'accord. Pour la couper : `"env": {"HARNESS_ORCHESTRATION": 
 ## Développer
 
 ```bash
-node --test tests/*.test.js  # tests des hooks
+node --test tests/*.test.js  # tests des hooks et du plugin OpenCode
 node ci/check-config.js      # cohérence : marketplace, agents, barème, références, Unicode invisible
 claude plugin validate .     # manifestes
 ```
